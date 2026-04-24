@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Travel Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tourist Travel Planner</h1>
+            <p>Find the optimal route for your journey minimizing the total distance.</p>
+        </header>
+
+        <main>
+            <section class="card input-section">
+                <h2>1. Add Destinations</h2>
+                <div class="city-input-wrapper">
+                    <input type="text" id="city-name" placeholder="Enter city name (e.g., Paris)" />
+                    <button id="add-city-btn" class="btn primary-btn">Add City</button>
+                </div>
+                <div id="city-tags" class="city-tags"></div>
+            </section>
+
+            <section class="card matrix-section" id="matrix-section" style="display: none;">
+                <h2>2. Distance Matrix</h2>
+                <p>Enter the distances between your chosen cities.</p>
+                <div class="table-responsive">
+                    <table id="distance-table">
+                        <thead>
+                            <tr id="table-header-row"></tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+                <div class="actions">
+                    <button id="calculate-btn" class="btn success-btn">Calculate Optimal Route</button>
+                    <button id="reset-btn" class="btn danger-btn">Reset All</button>
+                </div>
+            </section>
+
+            <section class="card result-section" id="result-section" style="display: none;">
+                <h2>Optimal Route</h2>
+                <div id="route-display" class="route-display"></div>
+                <div class="total-distance">
+                    Total Minimum Distance: <span id="distance-value"></span>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
